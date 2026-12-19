@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serverless Spam Classifier</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 50px auto;
+      padding: 0 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    h2 { margin-top: 0; }
+    textarea {
+      width: 100%;
+      height: 130px;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #result {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      display: none;
+    }
+    .spam { display: block !important; background: #fee2e2; color: #b91c1c; }
+    .ham { display: block !important; background: #dcfce7; color: #15803d; }
+    .warn { display: block !important; background: #f1f5f9; color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Serverless Email &amp; SMS Spam Detector</h2>
+    <p>Paste an email or SMS message below to classify it in real time:</p>
+    <textarea id="userInput" placeholder="e.g., Congratulations! You won a free iPhone. Click here..."></textarea>
+    <button onclick="checkSpam()">Analyze Message</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function checkSpam() {
+      const message = document.getElementById("userInput").value;
+      const resultEl = document.getElementById("result");
+
+      if (!message.trim()) {
+        resultEl.className = "warn";
+        resultEl.innerText = "Please enter a message first.";
+        return;
+      }
+
+      resultEl.className = "warn";
+      resultEl.innerText = "Analyzing...";
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: message })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          const confText = data.confidence !== null ? ` (${data.confidence}% confidence)` : "";
+          resultEl.className = data.classification === "SPAM" ? "spam" : "ham";
+          resultEl.innerText = `Prediction: ${data.classification}${confText}`;
+        } else {
+          resultEl.className = "spam";
+          resultEl.innerText = `Error: ${data.error || "Request failed"}`;
+        }
+      } catch (error) {
+        console.error(error);
+        resultEl.className = "spam";
+        resultEl.innerText = "Could not connect to the backend.";
+      }
+    }
+  </script>
+</body>
+</html>
