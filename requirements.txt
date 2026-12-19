@@ -2,3 +2,4 @@ flask
 scikit-learn==1.6.1
 joblib
 numpy
+psycopg2-binary

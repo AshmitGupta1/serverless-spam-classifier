@@ -77,15 +77,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
 
     .brand-logo {
       width: 38px;
@@ -99,17 +95,8 @@
       flex-shrink: 0;
     }
 
-    .brand-text strong {
-      display: block;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
+    .brand-text strong { display: block; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-text span { display: block; font-size: 11.5px; color: var(--text-muted); }
 
     .tag-pill {
       display: inline-flex;
@@ -125,60 +112,49 @@
       white-space: nowrap;
     }
 
-    .nav-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .pill-amber {
-      background: rgba(251, 191, 36, 0.18);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #92400e;
-    }
+    .pill-amber { background: rgba(251, 191, 36, 0.18); border-color: rgba(245, 158, 11, 0.35); color: #92400e; }
     body.dark .pill-amber { color: #fcd34d; }
 
-    .pill-yellow {
-      background: rgba(250, 204, 21, 0.16);
-      border-color: rgba(234, 179, 8, 0.32);
-      color: #854d0e;
-    }
+    .pill-yellow { background: rgba(250, 204, 21, 0.16); border-color: rgba(234, 179, 8, 0.32); color: #854d0e; }
     body.dark .pill-yellow { color: #fde047; }
 
-    .pill-green {
-      background: rgba(34, 197, 94, 0.14);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #166534;
-    }
+    .pill-green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #166534; }
     body.dark .pill-green { color: #86efac; }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    .pill-user { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.35); color: #4338ca; }
+    body.dark .pill-user { color: #c7d2fe; }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
+    .status-dot.offline { background: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25); }
+
+    .auth-nav-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .status-dot.offline {
-      background: #ef4444;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
-    }
+    .auth-nav-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
     .github-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 7px 12px;
       border-radius: 10px;
       background: var(--github-bg);
       color: var(--github-text);
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
-      transition: opacity 0.2s ease, transform 0.15s ease;
     }
-    .github-btn:hover { opacity: 0.9; transform: translateY(-1px); }
 
     .theme-btn {
       width: 34px;
@@ -191,42 +167,16 @@
       display: grid;
       place-items: center;
       font-size: 15px;
-      transition: background 0.2s ease;
     }
-    .theme-btn:hover { background: var(--pill-bg); }
 
     /* Main Container */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 36px 24px 32px;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .hero p {
-      margin: 0;
-      font-size: 15.5px;
-      color: var(--text-muted);
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 24px 32px; }
+    .hero { text-align: center; margin-bottom: 28px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+    .hero p { margin: 0; font-size: 15.5px; color: var(--text-muted); }
 
     /* Two-column Workspace */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
 
     .card {
       background: var(--surface);
@@ -238,33 +188,11 @@
       display: flex;
       flex-direction: column;
     }
+    .card-input { border: 1.5px solid rgba(139, 92, 246, 0.35); box-shadow: var(--shadow-input); }
+    .card-title { margin: 0 0 14px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 
-    .card-input {
-      border: 1.5px solid rgba(139, 92, 246, 0.35);
-      box-shadow: var(--shadow-input);
-    }
-
-    .card-title {
-      margin: 0 0 14px;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    /* Quick-test Chips */
-    .quick-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
+    .quick-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
 
     .chip {
       border: 1px solid transparent;
@@ -273,9 +201,9 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.12s ease;
     }
-    .chip:hover { transform: translateY(-1px); filter: brightness(0.96); }
+    .chip:hover { transform: translateY(-1px); }
 
     .chip-red { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.25); color: #b91c1c; }
     .chip-blue { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.25); color: #1d4ed8; }
@@ -303,29 +231,17 @@
       line-height: 1.55;
       resize: vertical;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    textarea:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16); }
 
-    textarea:focus {
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
-    }
-
-    .input-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 10px 0 16px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
+    .input-meta { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 16px; font-size: 12.5px; color: var(--text-muted); }
 
     .clear-btn {
       background: var(--surface-solid);
       border: 1px solid var(--border-strong);
       color: var(--text);
       border-radius: 8px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -347,20 +263,11 @@
       justify-content: center;
       position: relative;
       box-shadow: 0 10px 24px rgba(99, 102, 241, 0.38);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-
-    .analyze-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 28px rgba(99, 102, 241, 0.45);
-    }
+    .analyze-btn:hover:not(:disabled) { transform: translateY(-1px); }
     .analyze-btn:disabled { opacity: 0.7; cursor: wait; }
-
-    .analyze-icon-right {
-      position: absolute;
-      right: 16px;
-      opacity: 0.9;
-    }
+    .analyze-icon-right { position: absolute; right: 16px; opacity: 0.9; }
 
     /* Analysis Result Card */
     .result-banner {
@@ -374,44 +281,15 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 18px;
-      transition: background 0.25s ease;
     }
+    .banner-idle { background: linear-gradient(90deg, #475569, #64748b); }
+    .banner-spam { background: linear-gradient(90deg, #dc2626, #be123c); box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3); }
+    .banner-suspicious { background: linear-gradient(90deg, #d97706, #ea580c); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28); }
+    .banner-ham { background: linear-gradient(90deg, #059669, #10b981); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); }
 
-    .banner-idle {
-      background: linear-gradient(90deg, #475569, #64748b);
-    }
-    .banner-spam {
-      background: linear-gradient(90deg, #dc2626, #be123c);
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
-    }
-    .banner-suspicious {
-      background: linear-gradient(90deg, #d97706, #ea580c);
-      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28);
-    }
-    .banner-ham {
-      background: linear-gradient(90deg, #059669, #10b981);
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
-    }
-
-    .prob-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .ring-wrap {
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--border);
-      stroke-width: 5.5;
-    }
-
+    .prob-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .ring-wrap { width: 52px; height: 52px; flex-shrink: 0; }
+    .ring-bg { fill: none; stroke: var(--border); stroke-width: 5.5; }
     .ring-progress {
       fill: none;
       stroke: #dc2626;
@@ -422,67 +300,17 @@
       transition: stroke-dashoffset 0.55s ease, stroke 0.25s ease;
     }
 
-    .prob-details {
-      flex: 1;
-      min-width: 0;
-    }
+    .prob-details { flex: 1; min-width: 0; }
+    .prob-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .prob-main { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .prob-main small { font-size: 13.5px; font-weight: 600; color: var(--text-muted); margin-left: 4px; }
+    .prob-sub { font-size: 13px; font-weight: 600; color: var(--text-muted); }
 
-    .prob-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .progress-track { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.55s ease, background 0.25s ease; }
 
-    .prob-main {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .prob-main small {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-left: 4px;
-    }
-
-    .prob-sub {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .progress-track {
-      height: 9px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ef4444, #b91c1c);
-      transition: width 0.55s ease, background 0.25s ease;
-    }
-
-    .section-mini-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .triggers {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
-      min-height: 28px;
-    }
+    .section-mini-title { font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .triggers { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; min-height: 28px; }
 
     .trigger-pill {
       display: inline-flex;
@@ -519,25 +347,13 @@
       margin-bottom: 16px;
       margin-top: auto;
     }
-
-    .alert-high {
-      background: rgba(239, 68, 68, 0.08);
-      border-color: rgba(239, 68, 68, 0.28);
-    }
+    .alert-high { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.28); }
     .alert-high strong { color: #dc2626; }
     body.dark .alert-high strong { color: #f87171; }
-
-    .alert-medium {
-      background: rgba(245, 158, 11, 0.1);
-      border-color: rgba(245, 158, 11, 0.32);
-    }
+    .alert-medium { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.32); }
     .alert-medium strong { color: #d97706; }
     body.dark .alert-medium strong { color: #fbbf24; }
-
-    .alert-low {
-      background: rgba(16, 185, 129, 0.09);
-      border-color: rgba(16, 185, 129, 0.28);
-    }
+    .alert-low { background: rgba(16, 185, 129, 0.09); border-color: rgba(16, 185, 129, 0.28); }
     .alert-low strong { color: #059669; }
     body.dark .alert-low strong { color: #34d399; }
 
@@ -556,88 +372,156 @@
     }
     .metrics-strip strong { color: var(--text); }
 
-    /* Pipeline Section */
-    .pipeline-wrap {
-      margin-top: 28px;
-      text-align: center;
-    }
+    /* History Card */
+    .history-card { margin-top: 24px; }
+    .history-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .history-header h2 { margin: 0; font-size: 16px; font-weight: 700; }
 
-    .pipeline-heading {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 13px;
-      font-weight: 700;
+    .history-empty {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      font-size: 13.5px;
       color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-    .pipeline-heading::before,
-    .pipeline-heading::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border-strong);
-    }
-
-    .pipeline {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
+    .history-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .history-table th, .history-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-table th { color: var(--text-muted); font-weight: 600; font-size: 12px; }
+    .history-msg { max-width: 480px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Pipeline Section */
+    .pipeline-wrap { margin-top: 28px; text-align: center; }
+    .pipeline-heading { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 14px; }
+    .pipeline-heading::before, .pipeline-heading::after { content: ""; flex: 1; height: 1px; background: var(--border-strong); }
+    .pipeline { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
     .pipe-step {
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 10px;
       background: var(--surface-solid);
       border: 1px solid var(--border-strong);
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: all 0.25s ease;
     }
-
-    .pipe-arrow {
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .pipe-result.spam {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #dc2626;
-    }
-    .pipe-result.suspicious {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #d97706;
-    }
-    .pipe-result.ham {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #059669;
-    }
+    .pipe-arrow { color: var(--text-muted); font-weight: 700; }
+    .pipe-result.spam { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); color: #dc2626; }
+    .pipe-result.suspicious { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #d97706; }
+    .pipe-result.ham { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #059669; }
     body.dark .pipe-result.spam { color: #fca5a5; }
     body.dark .pipe-result.suspicious { color: #fcd34d; }
     body.dark .pipe-result.ham { color: #6ee7b7; }
 
-    footer {
-      text-align: center;
-      margin-top: 26px;
-      font-size: 12.5px;
+    footer { text-align: center; margin-top: 26px; font-size: 12.5px; color: var(--text-muted); }
+    footer a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+    /* Auth Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: none;
+      background: var(--pill-bg);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--pill-bg);
+      padding: 4px;
+      border-radius: 11px;
+      margin: 14px 0 18px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
       color: var(--text-muted);
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
     }
-    footer a {
-      color: inherit;
+    .auth-tab.active {
+      background: var(--surface-solid);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus { border-color: #6366f1; }
+
+    .auth-msg {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 600;
-      text-decoration: underline;
+      margin-bottom: 12px;
     }
+    .auth-msg.error { display: block; background: rgba(239, 68, 68, 0.12); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.28); }
+    .auth-msg.info { display: block; background: rgba(59, 130, 246, 0.12); color: #1d4ed8; border: 1px solid rgba(59, 130, 246, 0.28); }
+    body.dark .auth-msg.error { color: #fca5a5; }
+    body.dark .auth-msg.info { color: #93c5fd; }
+
+    .hidden { display: none !important; }
 
     @media (max-width: 860px) {
       .grid { grid-template-columns: 1fr; }
       .metrics-strip { grid-template-columns: 1fr; text-align: left; }
+      .history-msg { max-width: 180px; }
     }
   </style>
 </head>
@@ -659,16 +543,19 @@
       </div>
 
       <div class="nav-badges">
-        <!-- Update this accuracy after running python train_model.py -->
         <span class="tag-pill pill-amber">Model Accuracy: <span id="modelAcc">97.2%</span> ⭐</span>
         <span class="tag-pill pill-yellow">Latency: <span id="latencyBadge">~35ms</span> ⚡</span>
         <span class="tag-pill pill-green">
-          Serverless API: <span id="apiStatusText">Online</span>
+          API: <span id="apiStatusText">Online</span>
           <span class="status-dot" id="apiStatusDot"></span>
         </span>
-        <a class="github-btn" href="https://github.com/AshmitGupta1/serverless-spam-classifier" target="_blank" rel="noopener noreferrer">
-          ★ GitHub Repository
-        </a>
+
+        <!-- Auth Controls -->
+        <button type="button" class="auth-nav-btn" id="openAuthBtn" onclick="openAuthModal('login')">🔐 Login / Sign Up</button>
+        <span class="tag-pill pill-user hidden" id="userBadge">👤 User</span>
+        <button type="button" class="clear-btn hidden" id="logoutBtn" onclick="logoutUser()">Logout</button>
+
+        <a class="github-btn" href="https://github.com/AshmitGupta1/serverless-spam-classifier" target="_blank" rel="noopener noreferrer">★ GitHub</a>
         <button class="theme-btn" id="themeToggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
       </div>
     </div>
@@ -677,7 +564,7 @@
   <main class="container">
     <section class="hero">
       <h1>Intelligent Spam &amp; Phishing Detector</h1>
-      <p>Real-time text classification powered by TF-IDF + Logistic Regression running on Serverless Infrastructure</p>
+      <p>Real-time text classification powered by TF-IDF + Logistic Regression with Secure User Authentication &amp; Cloud History</p>
     </section>
 
     <section class="grid">
@@ -724,22 +611,12 @@
           <div class="ring-wrap">
             <svg width="52" height="52" viewBox="0 0 52 52">
               <circle class="ring-bg" cx="26" cy="26" r="21"></circle>
-              <circle
-                class="ring-progress"
-                id="probRing"
-                cx="26"
-                cy="26"
-                r="21"
-                stroke-dasharray="131.95"
-                stroke-dashoffset="131.95"
-              ></circle>
+              <circle class="ring-progress" id="probRing" cx="26" cy="26" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"></circle>
             </svg>
           </div>
           <div class="prob-details">
             <div class="prob-top">
-              <div class="prob-main" id="primaryProb" style="color: var(--text);">
-                --% <small id="primaryProbLabel">Spam Probability</small>
-              </div>
+              <div class="prob-main" id="primaryProb" style="color: var(--text);">--% <small>Spam Probability</small></div>
               <div class="prob-sub" id="secondaryProb">--% Ham</div>
             </div>
             <div class="progress-track">
@@ -750,11 +627,11 @@
 
         <div class="section-mini-title">Trigger Breakdown</div>
         <div class="triggers" id="triggerList">
-          <span class="trigger-pill">Pick a quick-test sample or paste text to scan</span>
+          <span class="trigger-pill">Log in &amp; paste text to inspect threat signals</span>
         </div>
 
         <div class="alert-box" id="alertBox">
-          <strong>Awaiting Input:</strong> Paste any email or SMS message on the left and click <em>Analyze Message</em> to inspect spam probability and threat signals.
+          <strong>Awaiting Input:</strong> Sign in and paste any email or SMS message on the left to inspect spam probability and save results to your history.
         </div>
 
         <div class="metrics-strip">
@@ -765,27 +642,75 @@
       </div>
     </section>
 
+    <!-- User Scan History Section -->
+    <section class="card history-card">
+      <div class="history-header">
+        <h2>3. Your Cloud Scan History</h2>
+        <button type="button" class="clear-btn hidden" id="clearHistoryBtn" onclick="clearHistory()">Clear History</button>
+      </div>
+      <div id="historyContainer">
+        <div class="history-empty">
+          <span>🔒 Sign in or create a free account to analyze messages and track your scan history.</span>
+          <button type="button" class="auth-nav-btn" onclick="openAuthModal('signup')">Create Account</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Bottom Processing Pipeline -->
     <section class="pipeline-wrap">
       <div class="pipeline-heading">Serverless Processing Pipeline</div>
       <div class="pipeline">
-        <div class="pipe-step">User Input</div>
+        <div class="pipe-step">Auth Session Check</div>
         <span class="pipe-arrow">→</span>
         <div class="pipe-step">TF-IDF Vectorizer</div>
         <span class="pipe-arrow">→</span>
-        <div class="pipe-step">Vercel Serverless Function</div>
+        <div class="pipe-step">Flask Serverless API</div>
         <span class="pipe-arrow">→</span>
         <div class="pipe-step">Logistic Regression ML</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step">PostgreSQL History</div>
         <span class="pipe-arrow">→</span>
         <div class="pipe-step pipe-result" id="pipelineResult">Awaiting Classification</div>
       </div>
     </section>
 
     <footer>
-      Ashmit Gupta Project · Powered by Python, Scikit-Learn, Flask &amp; Vercel ·
+      Ashmit Gupta Project · Powered by Python, Scikit-Learn, Flask, PostgreSQL &amp; Vercel ·
       <a href="https://github.com/AshmitGupta1/serverless-spam-classifier" target="_blank" rel="noopener noreferrer">Open Source on GitHub</a>
     </footer>
   </main>
+
+  <!-- Login / Sign Up Modal -->
+  <div class="modal-overlay" id="authModal" onclick="if (event.target === this) closeAuthModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeAuthModal()" aria-label="Close">×</button>
+      <h2 style="margin: 0; font-size: 20px;">SpamShield Account</h2>
+      <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted);">Secure authentication backed by Flask &amp; PostgreSQL</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="auth-msg" id="authMsg"></div>
+
+      <form id="authForm" onsubmit="submitAuth(event)">
+        <div class="form-group hidden" id="nameGroup">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g., Ashmit Gupta" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Minimum 6 characters" required minlength="6" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="analyze-btn" id="authSubmitBtn" style="margin-top: 6px;">Login to SpamShield</button>
+      </form>
+    </div>
+  </div>
 
   <script>
     const SAMPLES = {
@@ -796,10 +721,13 @@
       otp: "Your bank verification OTP code is 482910. Do NOT share this PIN with anyone. If you did not request this, contact official support."
     };
 
+    let currentUser = null;
+    let authMode = "login";
+
     const userInput = document.getElementById("userInput");
     const charCount = document.getElementById("charCount");
     const probRing = document.getElementById("probRing");
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 21; // ~131.95
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 21;
 
     function escapeHtml(str) {
       return String(str)
@@ -813,23 +741,192 @@
       charCount.textContent = `${userInput.value.length} / 500 characters`;
     }
 
+    function setRing(percent, color) {
+      const clamped = Math.max(0, Math.min(100, percent));
+      probRing.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - clamped / 100);
+      probRing.style.stroke = color;
+    }
+
+    // ---------------- AUTH MODAL & API ----------------
+    function openAuthModal(mode = "login", notice = "") {
+      switchAuthTab(mode);
+      const msgEl = document.getElementById("authMsg");
+      if (notice) {
+        msgEl.textContent = notice;
+        msgEl.className = "auth-msg info";
+      } else {
+        msgEl.className = "auth-msg";
+      }
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const isSignup = mode === "signup";
+      document.getElementById("tabLogin").classList.toggle("active", !isSignup);
+      document.getElementById("tabSignup").classList.toggle("active", isSignup);
+      document.getElementById("nameGroup").classList.toggle("hidden", !isSignup);
+      document.getElementById("authName").required = isSignup;
+      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Free Account" : "Login to SpamShield";
+      document.getElementById("authMsg").className = "auth-msg";
+    }
+
+    async function submitAuth(event) {
+      event.preventDefault();
+      const btn = document.getElementById("authSubmitBtn");
+      const msgEl = document.getElementById("authMsg");
+      const payload = {
+        email: document.getElementById("authEmail").value.trim(),
+        password: document.getElementById("authPassword").value
+      };
+      if (authMode === "signup") {
+        payload.name = document.getElementById("authName").value.trim();
+      }
+
+      btn.disabled = true;
+      msgEl.className = "auth-msg";
+
+      try {
+        const endpoint = authMode === "signup" ? "/api/signup" : "/api/login";
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msgEl.textContent = data.error || "Authentication failed.";
+          msgEl.className = "auth-msg error";
+          return;
+        }
+
+        currentUser = data.user;
+        updateAuthUI();
+        closeAuthModal();
+        document.getElementById("authForm").reset();
+        loadHistory();
+      } catch (err) {
+        msgEl.textContent = "Network error. Please try again.";
+        msgEl.className = "auth-msg error";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function checkSession() {
+      try {
+        const res = await fetch("/api/me", { credentials: "same-origin" });
+        const data = await res.json();
+        currentUser = data.authenticated ? data.user : null;
+      } catch {
+        currentUser = null;
+      }
+      updateAuthUI();
+      if (currentUser) loadHistory();
+    }
+
+    async function logoutUser() {
+      await fetch("/api/logout", { method: "POST", credentials: "same-origin" });
+      currentUser = null;
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const openBtn = document.getElementById("openAuthBtn");
+      const userBadge = document.getElementById("userBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const clearHistBtn = document.getElementById("clearHistoryBtn");
+
+      if (currentUser) {
+        openBtn.classList.add("hidden");
+        userBadge.textContent = `👤 ${currentUser.name}`;
+        userBadge.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        clearHistBtn.classList.remove("hidden");
+      } else {
+        openBtn.classList.remove("hidden");
+        userBadge.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        clearHistBtn.classList.add("hidden");
+        document.getElementById("historyContainer").innerHTML = `
+          <div class="history-empty">
+            <span>🔒 Sign in or create a free account to analyze messages and track your scan history.</span>
+            <button type="button" class="auth-nav-btn" onclick="openAuthModal('signup')">Create Account</button>
+          </div>
+        `;
+      }
+    }
+
+    async function loadHistory() {
+      if (!currentUser) return;
+      const container = document.getElementById("historyContainer");
+      try {
+        const res = await fetch("/api/history", { credentials: "same-origin" });
+        const data = await res.json();
+        if (!res.ok || !data.history || data.history.length === 0) {
+          container.innerHTML = `<div class="history-empty"><span>No scans yet. Analyze your first message above to see it saved here!</span></div>`;
+          return;
+        }
+
+        const rowsHtml = data.history.map(item => {
+          const tone = item.classification === "SPAM" ? "t-red" : item.classification === "SUSPICIOUS" ? "t-amber" : "t-green";
+          return `
+            <tr>
+              <td><span class="trigger-pill ${tone}">${escapeHtml(item.classification)}</span></td>
+              <td class="history-msg" title="${escapeHtml(item.message_text)}">${escapeHtml(item.message_text)}</td>
+              <td><strong>${Number(item.spam_prob).toFixed(1)}%</strong></td>
+              <td style="color: var(--text-muted); white-space: nowrap;">${escapeHtml(item.created_at)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div style="overflow-x: auto;">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Verdict</th>
+                  <th>Message</th>
+                  <th>Spam Risk</th>
+                  <th>Time (UTC)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } catch {
+        container.innerHTML = `<div class="history-empty"><span>Could not load history right now.</span></div>`;
+      }
+    }
+
+    async function clearHistory() {
+      if (!currentUser) return;
+      await fetch("/api/history", { method: "DELETE", credentials: "same-origin" });
+      loadHistory();
+    }
+
+    // ---------------- CLASSIFIER LOGIC ----------------
     function loadSample(key) {
       userInput.value = SAMPLES[key] || "";
       updateCharCount();
-      checkSpam();
+      if (currentUser) {
+        checkSpam();
+      } else {
+        openAuthModal("login", "Please log in or sign up to analyze this sample message.");
+      }
     }
 
     function clearInput() {
       userInput.value = "";
       updateCharCount();
       userInput.focus();
-    }
-
-    function setRing(percent, color) {
-      const clamped = Math.max(0, Math.min(100, percent));
-      const offset = RING_CIRCUMFERENCE * (1 - clamped / 100);
-      probRing.style.strokeDashoffset = offset;
-      probRing.style.stroke = color;
     }
 
     async function checkHealth() {
@@ -850,6 +947,11 @@
     }
 
     async function checkSpam() {
+      if (!currentUser) {
+        openAuthModal("login", "Please log in or create an account to analyze messages.");
+        return;
+      }
+
       const message = userInput.value.trim();
       const btn = document.getElementById("analyzeBtn");
       const btnLabel = document.getElementById("btnLabel");
@@ -869,25 +971,32 @@
         const response = await fetch("/predict", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
           body: JSON.stringify({ text: message })
         });
         const data = await response.json();
         const roundTripMs = Math.max(1, Math.round(performance.now() - startClient));
 
+        if (response.status === 401) {
+          currentUser = null;
+          updateAuthUI();
+          openAuthModal("login", data.error || "Session expired. Please log in again.");
+          return;
+        }
         if (!response.ok) {
           throw new Error(data.error || "Prediction request failed");
         }
 
         renderResult(data, roundTripMs);
+        loadHistory();
       } catch (err) {
         const banner = document.getElementById("resultBanner");
         banner.className = "result-banner banner-spam";
         document.getElementById("bannerIcon").textContent = "⚠️";
         document.getElementById("bannerText").textContent = "REQUEST FAILED";
-
         const alertBox = document.getElementById("alertBox");
         alertBox.className = "alert-box alert-high";
-        alertBox.innerHTML = `<strong>Connection Error:</strong> ${escapeHtml(err.message)}`;
+        alertBox.innerHTML = `<strong>Error:</strong> ${escapeHtml(err.message)}`;
       } finally {
         btn.disabled = false;
         btnLabel.textContent = "Analyze Message ⚡";
@@ -922,7 +1031,7 @@
         setRing(spamProb, "#dc2626");
         alertBox.className = "alert-box alert-high";
         pipeResult.className = "pipe-step pipe-result spam";
-        pipeResult.textContent = `${spamProb.toFixed(1)}% Spam Classification`;
+        pipeResult.textContent = `${spamProb.toFixed(1)}% Spam`;
       } else if (data.classification === "SUSPICIOUS") {
         banner.className = "result-banner banner-suspicious";
         bannerIcon.textContent = "⚡";
@@ -935,7 +1044,7 @@
         setRing(spamProb, "#d97706");
         alertBox.className = "alert-box alert-medium";
         pipeResult.className = "pipe-step pipe-result suspicious";
-        pipeResult.textContent = `${spamProb.toFixed(1)}% Suspicious Flag`;
+        pipeResult.textContent = `${spamProb.toFixed(1)}% Suspicious`;
       } else {
         banner.className = "result-banner banner-ham";
         bannerIcon.textContent = "✅";
@@ -951,7 +1060,6 @@
         pipeResult.textContent = `${hamProb.toFixed(1)}% Safe (Ham)`;
       }
 
-      // Render Trigger Breakdown pills
       if (data.triggers && data.triggers.length > 0) {
         triggerList.innerHTML = data.triggers
           .map(t => `<span class="trigger-pill t-${escapeHtml(t.tone)}">${escapeHtml(t.label)} ${escapeHtml(t.icon)}</span>`)
@@ -961,7 +1069,6 @@
       }
 
       alertBox.innerHTML = `<strong>${escapeHtml(data.alert_title)}:</strong> ${escapeHtml(data.explanation)}`;
-
       document.getElementById("metricUrgency").textContent = data.metrics?.urgency || "Low";
       document.getElementById("metricLinks").textContent = data.metrics?.links || "None";
       document.getElementById("metricCaps").textContent = data.metrics?.all_caps || "Low";
@@ -974,25 +1081,18 @@
       themeToggle.textContent = mode === "dark" ? "☀️" : "🌙";
       localStorage.setItem("spamshield-theme", mode);
     }
-
     themeToggle.addEventListener("click", () => {
-      const next = document.body.classList.contains("dark") ? "light" : "dark";
-      applyTheme(next);
+      applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
     });
-
-    if (localStorage.getItem("spamshield-theme") === "dark") {
-      applyTheme("dark");
-    }
+    if (localStorage.getItem("spamshield-theme") === "dark") applyTheme("dark");
 
     userInput.addEventListener("input", updateCharCount);
     userInput.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-        checkSpam();
-      }
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") checkSpam();
     });
 
-    // Initialize status check + default sample preview
     checkHealth();
+    checkSession();
     updateCharCount();
   </script>
 </body>
